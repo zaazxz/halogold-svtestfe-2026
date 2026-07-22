@@ -1,0 +1,48 @@
+{
+  "user": {
+    "name": "testing User",
+    "email": "test@example.com",
+    "password": "password123"
+  },
+  "goldPrice": {
+    "pricePerGram": 1250000,
+    "updatedAt": "2026-07-22T08:00:00.000Z"
+  },
+  "transactions": [
+    {
+      "id": "txn-001",
+      "type": "buy",
+      "amountRupiah": 500000,
+      "gram": 0.4,
+      "createdAt": "2026-07-21T14:30:00.000Z"
+    },
+    {
+      "id": "txn-002",
+      "type": "buy",
+      "amountRupiah": 1250000,
+      "gram": 1.0,
+      "createdAt": "2026-07-20T10:15:00.000Z"
+    },
+    {
+      "id": "txn-003",
+      "type": "buy",
+      "amountRupiah": 2500000,
+      "gram": 2.0,
+      "createdAt": "2026-07-18T09:00:00.000Z"
+    },
+    {
+      "id": "txn-004",
+      "type": "buy",
+      "amountRupiah": 625000,
+      "gram": 0.5,
+      "createdAt": "2026-07-15T16:45:00.000Z"
+    },
+    {
+      "id": "txn-005",
+      "type": "buy",
+      "amountRupiah": 1684375,
+      "gram": 1.3475,
+      "createdAt": "2026-07-10T11:20:00.000Z"
+    }
+  ]
+}

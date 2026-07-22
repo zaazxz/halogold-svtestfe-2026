@@ -6,19 +6,21 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwind-css)
 
-## 🚀 Getting Started
+## 🚀 Getting Started (Local Installation)
+
+This application uses a standard Node.js environment. Please follow these steps to run the application on your local machine:
 
 ### Prerequisites
 
-- Node.js 18+
-- npm 9+
+- Node.js 22+
+- npm 10+
 
-### Installation
+### Installation (Standard / npm)
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/halogold-sv-test.git
-cd halogold-sv-test
+git clone https://github.com/your-username/halogold-svtestfe-2026
+cd halogold-svtestfe-2026
 
 # Install dependencies
 npm install
@@ -27,95 +29,119 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — you'll be redirected to the login page.
+### Installation (via Docker)
+
+If you prefer to run the application without manually installing dependencies on your OS, you can use Docker Compose:
+
+> **Note:** The current Docker setup (via `Dockerfile` and `compose.yaml`) is optimized to run in **Production Mode** (`npm run build` and `npm start`).
+
+```bash
+# Start the container
+docker compose up -d
+```
+
+The application will be automatically built and started inside the container.
+
+Open [http://localhost:3000](http://localhost:3000) in your browser. The application will automatically redirect you to the `/login` page.
+
+> **Dummy Login Credentials**
+>
+> - Email: `test@example.com`
+> - Password: `password123`
 
 ### Running Tests
+
+To validate logic and components, run:
 
 ```bash
 npm test
 ```
 
-## 📱 Pages
+---
 
-| Page | Route | Description |
-|------|-------|-------------|
-| Login | `/login` | Email + password validation (zod), dummy auth |
-| Dashboard | `/dashboard` | Gold balance, today's price, recent transactions |
-| Beli Emas | `/beli-emas` | Purchase gold, live gram calculation, QRIS payment modal |
+## 🎯 Requirements Fulfillment (Core vs Bonus)
 
-### User Flow
+This application was built to fulfill all the mandatory requirements (_Core_) according to the BRD case study, along with the addition of several extra features (_Bonus_) to complete the application flow.
 
-```
-/login → enter credentials → /dashboard → click "Beli Emas" → /beli-emas
-→ enter amount → confirm → QRIS modal → simulate payment → toast → /dashboard
-```
+### 🟢 Core Features (Per BRD Case Study)
+
+1. **Login Page (`/login`)**
+   - ✅ Email & Password inputs with format validation (client-side via Zod).
+   - ✅ Login button without a real authentication backend (mock API only).
+
+2. **Dashboard Page (`/dashboard`)**
+   - ✅ Displays User Name.
+   - ✅ Displays dynamically calculated Gold Balance.
+   - ✅ Displays today's Gold Price.
+   - ✅ Includes the primary **"Beli Emas"** (Buy Gold) button.
+   - ✅ Displays a list of the 5 most recent transactions.
+
+3. **Buy Gold Page (`/beli-emas`)**
+   - ✅ Rupiah nominal input form.
+   - ✅ Automatic & real-time calculation of gold gram conversion based on the current gold price.
+   - ✅ Confirmation button with validation (triggers a dummy QRIS Modal).
+   - ✅ "Transaksi Berhasil" (Transaction Successful) toast notification on success.
+
+### 🌟 Bonus Features (Additional Initiatives)
+
+1. **Sell Gold Feature (`/jual-emas`)**
+   - Ability to liquidate/sell gold balance back to Rupiah with maximum balance validation checks.
+
+2. **Admin Update Price Feature (`/admin/emas`)**
+   - A dedicated page (accessible via the ✏️ icon on the Dashboard's Price Card) to globally update the gold price.
+
+3. **Premium Design (Dark Claymorphism)**
+   - A complete design overhaul from standard defaults to a **Dark Claymorphism** theme featuring custom CSS Tokens, 3D soft shadows, glassmorphism, and interactive transitions.
+
+4. **Dynamic Global State Management (Zustand)**
+   - Although dummy data is used, the entire application session state (balance, price, history) is interconnected and mutated interactively via `useAppStore`, acting as the single source of truth for the user's active session.
+
+---
 
 ## 🏗️ Architecture
 
 ```
-app/                    # Next.js App Router (thin pages, no business logic)
-├── api/                # Local API routes (read from db.json)
-│   ├── price/          # GET gold price
-│   ├── transactions/   # GET transactions + balance
-│   └── buy/            # POST purchase
-├── login/
-├── dashboard/
-└── beli-emas/
+app/                    # Next.js App Router (thin pages, routing logic)
+├── api/                # Local Next.js API routes (backend replacement)
+│   ├── price/          # GET price
+│   ├── transactions/   # GET initial transactions
+│   ├── buy/            # POST purchase
+│   └── sell/           # POST sale
+├── admin/emas/         # [Bonus] Admin page to update price
+├── login/              # Login Page
+├── dashboard/          # Dashboard Page
+├── beli-emas/          # Purchase Page
+└── jual-emas/          # [Bonus] Sell Page
 
-modules/                # Feature modules (domain-scoped)
-├── auth/               # LoginForm, zod schema
-├── dashboard/          # GoldBalanceCard, PriceCard, TransactionList
-└── gold-purchase/      # AmountInput, GramConverter, QRISModal, useGoldConversion
+modules/                # Domain-scoped Features (Modular Architecture)
+├── auth/               # LoginForm, validation schema
+├── dashboard/          # Cards (Balance, Price), TransactionList
+└── gold-purchase/      # AmountInput, GramConverter, QRISModal
 
-shared/                 # Cross-cutting concerns
-├── components/         # Button, Card, Modal
-├── data/db.json        # Dummy data (read-only at runtime)
-├── lib/                # formatCurrency, formatDate, dummyApi (fetch wrappers)
-├── store/              # Zustand store (session state)
-└── types/              # User, Transaction, GoldPrice
+shared/                 # Cross-cutting concerns & Shared Logic
+├── components/         # Reusable UI (Button, Card, Modal)
+├── data/db.json        # Static dummy database
+├── lib/                # Utils (formatCurrency, formatDate, dummyApi)
+├── store/              # Zustand state manager
+└── types/              # TypeScript Interfaces
 ```
 
 ### Data Flow
 
-```
-db.json (server-side) → API Routes → fetch (SWR) → Zustand Store → UI Components
+```text
+db.json (static seed) → Next API Routes → dummyApi (fetch wrapper) → Zustand Store → UI Components
 ```
 
-- **API routes** read from `db.json` (static seed data)
-- **SWR** fetches from API routes on page load
-- **Zustand** holds session state (user, balance, transactions)
-- **Purchases** update Zustand only (no write-back to db.json — safe for serverless)
+Due to the serverless architecture, API Routes only read from `db.json`. Transaction mutations (like Buy/Sell/Update Price) are handled mathematically by the API Routes and then applied to the client's Zustand State. This ensures calculations remain consistent like a real app, although the data will reset upon page refresh.
 
 ## ⚠️ What's Dummy vs Real
 
-| Feature | Status |
-|---------|--------|
-| Authentication | **Dummy** — no real auth, just sets user in store |
-| Gold price | **Dummy** — hardcoded Rp 1.250.000/gram |
-| QRIS payment | **Dummy** — QR content is a JSON string, not a real payment reference |
-| Payment processing | **Dummy** — "Simulasikan Pembayaran Berhasil" button |
-| Balance updates | **Session-only** — stored in Zustand, resets on page refresh |
-| Transaction history | **Seeded** — 5 dummy transactions from db.json |
-
-## 🧪 Test Coverage
-
-- `shared/lib/formatCurrency.test.ts` — Rupiah formatting
-- `shared/lib/formatDate.test.ts` — Indonesian date formatting
-- `modules/gold-purchase/hooks/useGoldConversion.test.ts` — Gram calculation logic
-- `modules/auth/components/LoginForm.test.tsx` — Form validation & submit flow
-
-## 🛠️ Tech Stack
-
-- **Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript (strict)
-- **Styling:** Tailwind CSS v4
-- **State:** Zustand
-- **Forms:** react-hook-form + zod + @hookform/resolvers
-- **Data Fetching:** SWR + native fetch
-- **QR Code:** qrcode.react
-- **Toasts:** sonner
-- **Dates:** date-fns
-- **Testing:** Jest + React Testing Library
+| Feature                    | Implementation Status                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Authentication**         | **Mock** — Login succeeds based on a hardcoded password, no JWT.                                                |
+| **Gold Price**             | **Dynamic Mock** — Default price from `db.json`, but can be changed dynamically during the app session.         |
+| **QRIS & Payment Gateway** | **Mock** — Uses static `qrcode.react` with a cosmetic countdown timer.                                          |
+| **Data Persistence**       | **Session-only** — Stored in memory via Zustand to avoid read-only file system errors on platforms like Vercel. |
 
 ## 📝 License
 

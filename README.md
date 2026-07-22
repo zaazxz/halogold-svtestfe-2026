@@ -1,6 +1,6 @@
-# HaloGold — Digital Gold Investment Platform
+# HaloGold - Digital Gold Investment Platform
 
-> Technical test submission for PT Sharing Vision — Front End Web Developer position.
+> Technical test submission for PT Sharing Vision - Front End Web Developer position.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
@@ -138,11 +138,11 @@ Due to the serverless architecture, API Routes only read from `db.json`. Transac
 
 | Feature                    | Implementation Status                                                                                           |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Authentication**         | **Mock** — Login succeeds based on a hardcoded password, no JWT.                                                |
-| **Gold Price**             | **Dynamic Mock** — Default price from `db.json`, but can be changed dynamically during the app session.         |
-| **QRIS & Payment Gateway** | **Mock** — Uses static `qrcode.react` with a cosmetic countdown timer.                                          |
-| **Data Persistence**       | **Session-only** — Stored in memory via Zustand to avoid read-only file system errors on platforms like Vercel. |
+| **Authentication**         | **Mock** - Login succeeds based on a hardcoded password, no JWT.                                                |
+| **Gold Price**             | **Dynamic Mock** - Default price from `db.json`, but can be changed dynamically during the app session.         |
+| **QRIS & Payment Gateway** | **Mock** - Uses static `qrcode.react` with a cosmetic countdown timer.                                          |
+| **Data Persistence**       | **Session-only** - Stored in memory via Zustand to avoid read-only file system errors on platforms like Vercel. |
 
 ## 📝 License
 
-This project is a technical test submission — not a production application.
+This project is a technical test submission - not a production application.

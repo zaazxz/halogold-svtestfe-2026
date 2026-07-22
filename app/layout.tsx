@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HaloGold — Investasi Emas Digital",
+  title: "HaloGold - Investasi Emas Digital",
   description:
     "Platform investasi emas digital yang aman, mudah, dan terpercaya. Mulai investasi emas dari Rp 10.000.",
 };

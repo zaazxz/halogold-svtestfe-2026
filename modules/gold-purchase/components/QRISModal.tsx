@@ -131,7 +131,7 @@ export function QRISModal({
         </Button>
 
         <p className="text-center text-xs font-medium text-slate-500">
-          Tombol di atas hanya simulasi — bukan pembayaran asli
+          Tombol di atas hanya simulasi - bukan pembayaran asli
         </p>
       </div>
     </Modal>

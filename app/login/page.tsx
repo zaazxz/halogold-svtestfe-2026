@@ -26,7 +26,7 @@ export default function LoginPage() {
       </div>
 
       <p className="mt-10 text-xs font-semibold text-slate-500">
-        © 2026 HaloGold — Technical Test
+        © 2026 HaloGold - Technical Test
       </p>
     </main>
   );

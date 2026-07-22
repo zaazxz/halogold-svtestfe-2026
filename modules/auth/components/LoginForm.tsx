@@ -30,7 +30,7 @@ export function LoginForm() {
   const onSubmit = async (data: LoginFormValues) => {
     try {
       const result = await postLogin(data.email, data.password);
-      login(result.user.name, result.user.email);
+      login(result.user);
       router.push("/dashboard");
     } catch (err: any) {
       setError("root", { message: err.message || "Gagal masuk" });
